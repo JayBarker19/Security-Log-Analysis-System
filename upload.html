@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--upload.html: (Start Screen)-->
+<head>
+
+    <!--Page Setup (characters/screen fit/tab name/style sheet)-->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Log Analysis System</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<!--Container Window: The gray box/. Style.css adds the blue title bar-->
+<div class="container">
+
+    <!--Window-Buttons: Dash and X (For decoration use)-->
+    <div class="window-buttons" aria-hidden="true"><span class="min"></span><span>&#10005;</span></div>
+    <h1>Security Log Analysis System</h1>
+
+    <!--Upload Hint - Appears after Start is pressed-->
+    <p id="uploadHint" class="description" hidden>Upload any files containing .log or .txt:</p>
+
+    <!--Upload: Sends any chosen log to be scanned-->
+    <form id="uploadForm" action="/upload" method="POST" enctype="multipart/form-data">
+
+        <!--File Picker: Hidden until Start is pressed-->
+        <div id="uploadFields" hidden>
+            <div class="file-upload"><input type="file" id="logfile" name="logfile" accept=".log,.txt"></div>
+            <p id="uploadError" class="upload-error" hidden></p>
+            <p class="note">Supported Formats: <strong>.log</strong>, <strong>.txt</strong></p>
+        </div>
+
+        <!--Start/Analyze Buttons-->
+        <button type="submit" id="uploadButton">Start</button>
+    </form>
+</div>
+
+<!--Script Loader: Loads script.js-->
+<script src="/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!--legend.html: Legend screen-->
+<head>
+
+    <!--Page Setup: Characters/screen fit/tab name/style sheet-->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Severity Level Legend</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<!--Container Window: The gray box/. Style.css adds the blue title bar-->
+<div class="container results legend-page">
+
+    <!--Window-Buttons: Dash and X (For decoration use)-->
+    <div class="window-buttons" aria-hidden="true"><span class="min"></span><span>&#10005;</span></div>
+    <h1>Severity Level Legend</h1>
+
+    <!--HIGH: Act Now-->
+    <section class="sev-group high legend-group">
+        <h2>HIGH <span class="legend-tag">Immediate Action</span></h2>
+        <div class="legend-row">
+            <span class="chip chip-static">EMERG</span>
+            <p>Emergency: System is unusable</p>
+        </div>
+        <div class="legend-row">
+            <span class="chip chip-static">ALERT</span>
+            <p>Alert: Take immediate action!</p>
+        </div>
+        <div class="legend-row">
+            <span class="chip chip-static">CRIT</span>
+            <p>Critical Condition: Failed component or denied access to a key file</p>
+        </div>
+    </section>
+
+    <!--MEDIUM: Investigate-->
+    <section class="sev-group medium legend-group">
+        <h2>MEDIUM <span class="legend-tag">Investigate Soon</span></h2>
+        <div class="legend-row">
+            <span class="chip chip-static">ERROR</span>
+            <p>Error: Something failed</p>
+        </div>
+        <div class="legend-row">
+            <span class="chip chip-static">WARN</span>
+            <p>Warning" Something unusual happened that may become a problem soon</p>
+        </div>
+    </section>
+
+    <!--LOW: Normal-->
+    <section class="sev-group low legend-group">
+        <h2>LOW <span class="legend-tag">Normal</span></h2>
+        <div class="legend-row">
+            <span class="chip chip-static">NOTICE</span>
+            <p>Notice: Normal, but still a significant event</p>
+        </div>
+        <div class="legend-row">
+            <span class="chip chip-static">INFO</span>
+            <p>Info: General information about what the server is doing</p>
+        </div>
+        <div class="legend-row">
+            <span class="chip chip-static">DEBUG</span>
+            <p>Debug: Detailed messages meant for developers</p>
+        </div>
+    </section>
+
+    <!--UNCLASSIFIED: Check by hand-->
+    <section class="sev-group unknown legend-group">
+        <h2>UNCLASSIFIED <span class="legend-tag">Check by hand</span></h2>
+        <div class="legend-row">
+            <span class="chip chip-static">UNKNOWN</span>
+            <p>The line had no recognizable severity level. It could be malformed or in a different format</p>
+        </div>
+    </section>
+
+    <!--Legend: Red Rows/Faded Buttons-->
+    <section class="legend-group">
+        <h2>Also, on the Results Page:</h2>
+        <div class="legend-row">
+            <span class="legend-swatch threat"></span>
+            <p><strong>Red-tinted rows</strong> in a severity table match a threat
+            category (SQL Injection/Path Traversal/XSS/Scanner Activity/Brute Force),
+            whatever their severity level.</p>
+        </div>
+        <div class="legend-row">
+            <span class="chip chip-static chip-faded">LEVEL</span>
+            <p><strong>Faded buttons</strong> No lines logged at said Severity Level. Hover over
+            any button to see how many entries it has</p>
+        </div>
+    </section>
+    <hr>
+
+    <!--Results Footer: Sends you back to Results-->
+    <div class="results-footer">
+        <a href="/results" class="button-link">Back to Results</a>
+    </div>
+    
+    <!--More Info Link: Official Apache Documentation-->
+    <p class="more-info">
+        For more information on Severity Levels:
+        <a href="https://httpd.apache.org/docs/2.4/mod/core.html#loglevel"
+           target="_blank" rel="noopener noreferrer">httpd.apache.org/docs/2.4/mod/core.html#loglevel</a>
+    </p>
+</div>
+</body>
+</html>

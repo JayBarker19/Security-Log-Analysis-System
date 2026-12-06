@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!--analysis.html - Summary Screen (Totals and charts)-->
+<head>
+
+    <!--Page Setup (characters/screen fit/tab name/style sheet)-->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Complete</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<!--Container Window: The gray box/. Style.css adds the blue title bar-->
+<div class="container results analysis-page">
+
+    <!--Window-Buttons: Dash and X (For decoration use)-->
+    <div class="window-buttons" aria-hidden="true"><span class="min"></span><span>&#10005;</span></div>
+    <h1>Analysis Complete!</h1>
+
+    <!--System Activity: Total Count-->
+    <section>
+        <h2>System Activity</h2>
+        <div class="stat-row"><span>Total Logs Scanned:</span> <strong id="totalLogs">0</strong></div>
+    </section>
+
+    <!--Log Statistics Charts: Each one shows only when it has information-->
+    <section>
+        <h2>Log Statistics</h2>
+        <div class="chart" id="chartLevels" hidden><h3>Entries by severity</h3><div class="bars"></div></div>
+        <div class="chart" id="chartThreats" hidden><h3>Threats by category</h3><div class="bars"></div></div>
+        <div class="chart" id="chartIps" hidden><h3>Top client IPs</h3><div class="bars"></div></div>
+    </section>
+
+    <!--Page Actions: Next steps-->
+    <div class="page-actions"><a href="/results" class="button-link primary">See Results</a></div>
+    <hr>
+
+    <!--Refresh Bar: Auto refresh (Checkbox/Brief message)-->
+    <div class="refresh-bar">
+        <label><input type="checkbox" id="autoRefresh"> Auto refresh every 30 seconds</label>
+        <span id="refreshStatus"></span>
+    </div>
+
+    <!--Results Footer: Sends back so you can scans other files-->
+    <div class="results-footer">
+        <p class="footer-note">Want to scan a different file?</p>
+        <a href="/" class="button-link">Upload Another Log</a>
+    </div>
+</div>
+
+<!--Script Loader: Loads script.js-->
+<script src="/script.js"></script>
+</body>
+</html>

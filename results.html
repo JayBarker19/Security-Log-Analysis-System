@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!--Results Screen: Filter and read log entries-->
+<head>
+
+    <!--Page Setup: Characters/screen fit/tab name/style sheet-->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<!--Container Window: The gray box/. Style.css adds the blue title bar-->
+<div class="container results">
+
+    <!--Window Buttons: Dash and X (Decoration only)-->
+    <div class="window-buttons" aria-hidden="true"><span class="min"></span><span>&#10005;</span></div>
+    <h1>Results</h1>
+
+    <!--Severity: Can press any number of levels. None pressed = Every entry shows-->
+    <section>
+        <h2>Severity</h2>
+
+        <!--HIGH: Urgent-->
+        <div class="sev-group high">
+            <h3>HIGH</h3>
+            <div class="chips">
+                <button type="button" class="chip" data-level="crit" aria-pressed="false">CRIT</button>
+                <button type="button" class="chip" data-level="alert" aria-pressed="false">ALERT</button>
+                <button type="button" class="chip" data-level="emerg" aria-pressed="false">EMERG</button>
+            </div>
+        </div>
+
+        <!--MEDIUM: Investigate-->
+        <div class="sev-group medium">
+            <h3>MEDIUM</h3>
+            <div class="chips">
+                <button type="button" class="chip" data-level="warn" aria-pressed="false">WARN</button>
+                <button type="button" class="chip" data-level="error" aria-pressed="false">ERROR</button>
+            </div>
+        </div>
+
+        <!--LOW: Routine-->
+        <div class="sev-group low">
+            <h3>LOW</h3>
+            <div class="chips">
+                <button type="button" class="chip" data-level="debug" aria-pressed="false">DEBUG</button>
+                <button type="button" class="chip" data-level="info" aria-pressed="false">INFO</button>
+                <button type="button" class="chip" data-level="notice" aria-pressed="false">NOTICE</button>
+            </div>
+        </div>
+
+        <!--UNCLASSIFIED: No level-->
+        <div class="sev-group unknown">
+            <h3>UNCLASSIFIED</h3>
+            <div class="chips">
+                <button type="button" class="chip" data-level="unknown" aria-pressed="false">UNKNOWN</button>
+            </div>
+        </div>
+
+        <!--Level Panel: Entry list-->
+        <div id="levelPanel" class="level-panel">
+            <h3 id="levelTitle">All entries</h3>
+            <p class="panel-hint">Click any entry to see its full details.</p>
+
+            <!--Toolbar: Search/Threat Filter/Export-->
+            <div class="toolbar">
+                <label>Search
+                    <input type="search" id="searchBox" placeholder="IP, text, threat, path...">
+                </label>
+                <label>Threat
+                    <select id="threatFilter">
+                        <option value="">All</option>
+                        <option value="__any">Any threat</option>
+                        <option>SQL Injection</option>
+                        <option>Path Traversal</option>
+                        <option>XSS</option>
+                        <option>Scanner Activity</option>
+                        <option>Brute Force</option>
+                    </select>
+                </label>
+                <span class="match-count" id="matchCount"></span>
+                <button type="button" id="exportCsv">Export CSV</button>
+                <button type="button" id="exportJson">Export JSON</button>
+            </div>
+
+            <!--Log Entries Table: script.js adds rows/columns)-->
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Line</th>
+                            <th>Time</th>
+                            <th>Level</th>
+                            <th>Client IP</th>
+                            <th>Threat</th>
+                            <th>Message</th>
+                        </tr>
+                    </thead>
+                    <tbody id="levelTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+    <hr>
+
+    <!--Refresh Bar: Auto refresh (Checkbox/Brief message)-->
+    <div class="refresh-bar">
+        <label><input type="checkbox" id="autoRefresh"> Auto refresh every 30 seconds</label>
+        <span id="refreshStatus"></span>
+    </div>
+
+    <!--Results Footer: Navigation-->
+    <div class="results-footer">
+        <a href="/legend" class="button-link">Severity Level Legend</a>
+        <a href="/analysis" class="button-link">Back to Analysis</a>
+    </div>
+</div>
+
+<!--Script Loader: Loads script.js-->
+<script src="/script.js"></script>
+</body>
+</html>
