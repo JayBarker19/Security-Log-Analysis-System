@@ -23,12 +23,10 @@ Then it will show the results as data configured into either charts or data tabl
 - Close the console window for when you'd like to stop.
 
 ##3. Run From Source
-
-'''''''''''''''''''''''''''''
-python flask_mod.py (Needs Python 3.9 or newer)
+Run it with either:
+-python flask_mod.py (Needs Python 3.9 or newer)
 or
-.EXE
-'''''''''''''''''''''''''''''
+-.EXE
 
 The program appears in the 'dist' folder.
 
